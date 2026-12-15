@@ -1,0 +1,121 @@
+<!-- 构建时此处的照片占位符会被替换为原简历内嵌的证件照 img 标签 -->
+<header class="sheet-hero">
+  <div class="sheet-hero-copy">
+    <p class="sheet-kicker"><span>RESUME</span> 个人简历</p>
+    <h1>刘丽芝</h1>
+    <p class="sheet-role"><span aria-hidden="true"></span>前端开发工程师 · AI Agent 方向</p>
+    <div class="sheet-contact">
+      <span><small>电话 / TEL</small>19849189130</span>
+      <span><small>邮箱 / EMAIL</small>2922594186@qq.com</span>
+      <span><small>坐标 / LOCATION</small>深圳</span>
+      <span><small>经验 / EXPERIENCE</small>3年开发经验</span>
+    </div>
+  </div>
+  <div class="sheet-photo profile-photo-slot has-photo" contenteditable="false" aria-label="一寸照位置，点击上传">@@PHOTO@@</div>
+</header>
+
+<div class="sheet-main">
+  <div class="sheet-intro">
+    <p class="sheet-summary">3 年开发经验，面向 AI 应用方向，具备客诉归因 Agent、FXCORE MultiPayFX 外汇交易平台等 4 个项目的一线交付经历。</p>
+    <div class="sheet-tags"><span>AI Agent / Workflow</span><span>SSE / RAG</span><span>Vue / React</span><span>复杂业务系统</span><span>性能与稳定性</span>
+    </div>
+  </div>
+
+  <section class="sheet-section">
+    <h2><span>01</span>工作经历<small>EMPLOYMENT / 工作</small></h2>
+    <div class="sheet-project sheet-work">
+      <div class="sheet-project-head">
+        <strong>长亮科技 · 前端开发工程师（香港代表处）</strong>
+        <span>2025.04 — 至今</span>
+      </div>
+      <ul><li>主导新加坡 OCBC 银行外汇交易平台前端架构升级，覆盖外汇买卖、实时报价、图表分析等核心交易链路。</li></ul>
+      <div class="sheet-project-head">
+        <strong>万兴科技 · 前端开发工程师（中台部门）</strong>
+        <span>2024.07 — 2025.01</span>
+      </div>
+      <ul><li>支撑 15+ 款 C 端订阅产品与 B 端企业 License 业务，独立交付用户中心、订阅授权中台多个核心模块。</li></ul>
+    </div>
+  </section>
+
+  <section class="sheet-section">
+    <h2><span>02</span>项目经历<small>EXPERIENCE / 经历</small></h2>
+
+    <div class="sheet-project">
+      <div class="sheet-project-head">
+        <strong>DevFlow AI · 智能体协作平台（个人全栈项目）</strong>
+        <span>2026.06 — 至今</span>
+      </div>
+      <div class="sheet-project-sub">
+        <span>独立开发</span><i aria-hidden="true">·</i><span>Next.js 15 / React 19 / TypeScript</span>
+      </div>
+      <ul>
+        <li><strong>Agent 对话交互层</strong><span>对标公司智能体平台 AIS 独立实现同类全栈架构（FastAPI 多 Agent 编排 + RAG），独立负责前端架构与全部页面；fetch + ReadableStream 封装 SSE 流式客户端，按 thought / tool_use / delta / final 分发事件，处理粘包与中断恢复，实现打字机渲染与工具调用过程展示。</span></li>
+        <li><strong>知识库问答与多 Agent 可视化</strong><span>react-markdown 渲染答案并实现证据编号引用、点击回跳文档段落；工作流详情页逐节点展示规划、执行 trace 与综合结论；覆盖 Issue 分析、PR 审查、CI 排障等 14 个业务模块。</span></li>
+      </ul>
+    </div>
+
+    <div class="sheet-project">
+      <div class="sheet-project-head">
+        <strong>FXCORE MultiPayFX 外汇交易平台</strong>
+        <span>2025.04 — 至今</span>
+      </div>
+      <div class="sheet-project-sub">
+        <span>长亮科技</span><i aria-hidden="true">·</i><span>前端开发工程师</span>
+      </div>
+      <ul>
+        <li><strong>高频行情适配与增量渲染</strong><span>封装统一行情适配层隔离 REST / WebSocket 差异，series.update 只更新最后一根 K 线并用 rAF 合并同帧绘制；推动 protobuf 替代 JSON，单条快照约 8KB→2KB、解析约 3ms→1ms。</span></li>
+        <li><strong>稳定性与首屏性能</strong><span>组件级错误边界捕获异常行情并自动切换兜底组件，单点异常不扩散整页、恢复由人工分钟级变为自动秒级；接口并行聚合 + 按需加载 + 骨架屏优化，经 Lighthouse 多轮验证 LCP 836ms→656ms。</span></li>
+      </ul>
+    </div>
+
+    <div class="sheet-project">
+      <div class="sheet-project-head">
+        <strong>AI 客诉归因 Agent</strong>
+        <span>2024.10 — 2025.01</span>
+      </div>
+      <div class="sheet-project-sub">
+        <span>万兴科技</span><i aria-hidden="true">·</i><span>前端开发 / AI 工作流设计</span>
+      </div>
+      <ul>
+        <li><strong>Dify Workflow 分层编排</strong><span>脱敏、异常码解析、路由与统计放在代码节点，模型仅做事实抽取、场景分类与根因推理，14 类场景与 17 个异常码形成可复盘口径；构建 26 条带标签评测集（规则基线 84.6%），证据不足时主动降级，避免模型编造。</span></li>
+        <li><strong>根因定位提效</strong><span>单条客诉根因定位从约 15 分钟降至约 3 分钟，月度归因效率提升约 80%（工时测算口径，待灰度实测）。</span></li>
+      </ul>
+    </div>
+
+    <div class="sheet-project">
+      <div class="sheet-project-head">
+        <strong>万兴用户中心 accounts.wondershare.cn</strong>
+        <span>2024.07 — 2025.01</span>
+      </div>
+      <div class="sheet-project-sub">
+        <span>万兴科技</span><i aria-hidden="true">·</i><span>前端开发工程师</span>
+      </div>
+      <ul>
+        <li><strong>多端适配与微信 OAuth</strong><span>「UA + 屏幕宽度」双维度分流实现同一构建产物多端部署；封装微信学生认证 OAuth（token 双写 / 静默登录），对接 260+ 所学校、覆盖 3.6 万学生，身份核验转化率提升至 68%。</span></li>
+        <li><strong>高危操作防护与客诉治理</strong><span>建立订阅校验、不可逆文案、双验证码与统一 DangerConfirm 防护体系，高危操作类 bug 从 3—4 个/月降至 0；设备解绑复合交互与异常码文案统一后，相关客诉从 20+/月降至 10+/季度。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sheet-section">
+    <h2><span>03</span>专业技能<small>SKILLS / 技能</small></h2>
+    <div class="sheet-skills">
+      <p><strong>AI 与 Agent</strong><span>SSE 流式交互（打字机渲染 / 工具调用展示 / 中断恢复）、RAG 证据引用、多 Agent 工作流 trace 可视化；Dify Workflow 落地与评测集降级实践；了解 MCP；Claude Code / Codex / Cursor 辅助开发与单测。</span></p>
+      <p><strong>前端与网络</strong><span>HTML5 / CSS3、JavaScript / TypeScript（严格模式）、Vue / React；HTTP(S)、WebSocket、SSE、protobuf、XSS / CSRF 防护与登录态管理。</span></p>
+      <p><strong>工程化与性能</strong><span>Vite / Webpack、qiankun、代码分割、懒加载、虚拟滚动、错误边界与自动降级；DevTools / Lighthouse 性能基线；需求评审、任务拆解、联调与 Code Review。</span></p>
+    </div>
+  </section>
+
+  <section class="sheet-section">
+    <h2><span>04</span>教育背景<small>EDUCATION / 教育</small></h2>
+    <div class="sheet-edu">
+      <div class="sheet-project-head">
+        <strong>湖南科技大学</strong>
+        <span>2020.09 — 2024.06</span>
+      </div>
+      <div class="sheet-project-sub">
+        <span>计算机科学与技术</span><i aria-hidden="true">·</i><span>全日制本科</span><i aria-hidden="true">·</i><span>校综合类奖学金 · CET-6 · 软件设计师</span>
+      </div>
+    </div>
+  </section>
+</div>

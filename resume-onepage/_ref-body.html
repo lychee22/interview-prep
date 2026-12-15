@@ -1,0 +1,99 @@
+<!-- 构建时 @@PHOTO@@ / @@BANNER@@ 会被替换为 base64 图片 -->
+<header class="sheet-hero">
+  <div class="sheet-hero-copy">
+    <p class="sheet-kicker"><span>RESUME</span> 个人简历</p>
+    <h1>刘丽芝-前端开发工程师</h1>
+    <div class="sheet-contact">
+      <span>18073379709</span>
+      <span>2922594186@qq.com</span>
+      <span>深圳</span>
+    </div>
+    <div class="sheet-contact">
+      <span>深圳</span>
+      <span>前端开发</span>
+    </div>
+  </div>  <div class="sheet-photo profile-photo-slot has-photo" contenteditable="false" aria-label="证件照位置，点击替换">@@PHOTO@@</div>
+</header>
+<!-- 参照 PDF 每页底部的 16pt 蓝色页脚条：打印时 fixed 元素会在每一页重复绘制 -->
+<div class="sheet-foot-bar" aria-hidden="true"></div>
+
+<div class="sheet-main">
+  <section class="sheet-section">
+    <h2>工作经历</h2>
+    <div class="sheet-project sheet-work">
+      <div class="sheet-project-head">
+        <strong>深圳市长亮科技股份有限公司</strong>
+        <span>2025年04月 - 至今</span>
+      </div>
+      <div class="sheet-project-sub"><span>前端开发工程师</span><i> </i><span>香港代表处深圳</span></div>
+      <p class="sheet-project-desc">主导新加坡 OCBC 银行外汇交易平台前端架构升级，覆盖外汇买卖、实时报价、图表分析等核心交易链路。</p>
+
+      <div class="sheet-project-head" style="margin-top:6px">
+        <strong>万兴科技集团股份有限公司</strong>
+        <span>2024年06月 - 2025年01月</span>
+      </div>
+      <div class="sheet-project-sub"><span>前端开发工程师</span><i> </i><span>中台部门</span></div>
+      <p class="sheet-project-desc">支撑 15+ 款 C 端订阅产品与 B 端企业 License 业务，独立交付用户中心、订阅授权中台多个核心模块。</p>
+    </div>
+  </section>
+
+  <section class="sheet-section">
+    <h2>项目经历</h2>
+
+    <div class="sheet-project">
+      <div class="sheet-project-head">
+        <strong>OCBC FX &amp; Metals Trading Platform</strong>
+        <span>2025年04月 - 至今</span>
+      </div>
+      <p class="sheet-project-desc">面向零售及对公客户的外汇与贵金属线上交易平台，从 JSP/jQuery 十年老单体向 React 19 + Qiankun 微前端的重构迭代；承接实时行情、在线交易、持仓管理、价格预警等全链路交易场景。</p>
+      <p class="sheet-stack"><strong>技术栈：</strong>React/React-router / Zustand / tailwindcss / Typescript / Vitest/qiankun</p>
+      <ul>
+        <li><strong>SM2国密报文保护升级</strong><span>protobuf传输升级，以 fetch 同形接口插拔式接入通信层，业务代码零改动。</span></li>
+        <li><strong>重构实时行情模块</strong><span>单连接订阅/心跳/指数退避重连 + rAF 帧级合批渲染 + 代际请求取消，支撑 100ms 级 tick 聚合推送不掉帧。</span></li>
+        <li><strong>国际化架构</strong><span>统一语言解析链，i18next 管理约百处 UI 文案，实现多微前端语言一致性，金额格式不随语言切换，刻意锁定单一表示口径保证跨语言审计一致性；</span></li>
+        <li><strong>落地qiankun微前端架构改造</strong><span>将贵金属交易、转账汇款MFE、财富管理等5个核心模块拆分为独立微应用，实现模块动态加载与独立部署，解决子应用双向污染、加载阻塞、并行开发调试等问题。</span></li>
+        <li><strong>首页白屏优化</strong><span>针对首页首屏存在接口串行等待与脚本全量加载、白屏时间过长的问题，通过接口并行聚合 + 路由级代码分割 + 骨架屏/关键内容优先渲染，白屏时间从约 620ms 降至 144ms（缩短约 77%）。</span></li>
+      </ul>
+    </div>
+
+    <div class="sheet-project">
+      <div class="sheet-project-head">
+        <strong>万兴用户中心 accounts.wondershare.cn</strong>
+        <span>2024年07月 - 2025年01月</span>
+      </div>
+      <p class="sheet-project-desc">累计活跃用户 20 亿+，覆盖全球 200+ 国家地区的集团统一账号中台；PC 网页端为主迭代载体，Windows/Mac 客户端 WebView 内嵌页双形态运行，下游支撑 15+ 款 C 端付费产品的账号、订阅、设备、订单全链路场景。</p>
+      <p class="sheet-stack"><strong>技术栈：</strong>Vue3 / Vuex / Vue Router / Typescript / Element-plus / Vite</p>
+      <ul>
+        <li><strong>数据埋点体系</strong><span>统一上报用户/产品等公共属性；按 URL 归因登录来源；埋登录注册漏斗和验证码监控；埋点出错不影响功能。</span></li>
+        <li><strong>三端多端适配</strong><span>设计「UA + 屏幕宽度」双维度设备嗅探 + 路由分流，移动端用 postcss-px-to-viewport 适配，实现同一域名一套构建产物多端部署，后续需求只改一处，迭代效率明显提升。</span></li>
+        <li><strong>微信学生认证 OAuth2</strong><span>快速接入学校开放平台 OAuth 流程，封装微信授权组件（token 双写、静默登录、scope 切换），对接 260+ 所学校 / 3.6 万学生一键登录，并与原账号体系打通、老用户零感知迁移。</span></li>
+        <li><strong>高危操作前端防护体系</strong><span>账号注销前置校验（有效订阅 / 未完结订单拦截）+ 不可逆文案 + 注销成功清 token 跳登录；手机 / 邮箱换绑双重验证码（旧 + 新凭证）；所有修改类操作 loading 锁按钮防重复提交；</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sheet-section">
+    <h2>技能</h2>
+    <div class="sheet-skills">
+      <p><strong>前端基础：</strong><span>HTML5 / CSS3、JavaScript / TypeScript、ES6+，熟悉浏览器渲染原理与兼容性问题排查；能用 AI 辅助定位边界写法与报错堆栈，关键逻辑人工复核。</span></p>
+      <p><strong>AI 与研发提效：</strong><span>Claude Code、Codex、Cursor 辅助代码生成、重构、排错与单测；有大模型 API、Prompt、Dify Workflow、SSE Agent 交互落地实践；了解 MCP、RAG 与多 Agent 协作边界。</span></p>
+      <p><strong>框架与组件化：</strong><span>Vue2 / Vue3 全家桶（Vuex / Pinia、Vue Router）、React；组件设计、状态管理、路由与权限控制、接口层封装；</span></p>
+      <p><strong>浏览器与网络：</strong><span>HTTP / HTTPS、缓存协商、WebSocket 长连接、SSE 流式渲染、protobuf 二进制协议；XSS / CSRF 防护、登录态管理与 AuthGuard / 401 / 403 拦截。</span></p>
+      <p><strong>工程化与性能：</strong><span>Webpack / Vite 构建，代码分割、懒加载、虚拟滚动、骨架屏等首屏与大数据量优化；组件错误边界与自动降级方案。</span></p>
+    </div>
+  </section>
+
+  <section class="sheet-section">
+    <h2>教育经历</h2>
+    <div class="sheet-edu">
+      <div class="sheet-project-head">
+        <strong>湖南科技大学</strong>
+        <span>2020年09月 - 2024年06月</span>
+      </div>
+      <div class="sheet-project-sub"><span>计算机科学与技术</span><i> </i><span>本科</span><i> </i><span>全日制</span></div>
+      <div class="sheet-honors">
+        <p>荣誉/奖项奖学金：校综合类奖学金</p>
+      </div>
+    </div>
+  </section>
+</div>

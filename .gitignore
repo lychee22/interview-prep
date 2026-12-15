@@ -1,0 +1,41 @@
+# ---- OS / editor ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# ---- Secrets / local env ----
+.env
+.env.*
+*.local
+*secret*
+*credential*
+.workbuddy-ai/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- Node / build output (resume-workbench) ----
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+package-lock.json
+
+# ---- Browser profiles / debug caches (never commit) ----
+**/tmp/chrome-profile/
+**/tmp/chrome-debug/
+chrome-profile/
+chrome-debug/
+
+# ---- Bundled vendor JS (reversed 3rd-party site, 2.5MB) ----
+面向项目筹备/ws_re/js/app.js
+面向项目筹备/ws_re/js/mobile.js
+
+# ---- Heavy QA artifacts ----
+面向项目筹备/resume-workbench/tmp/verify/*.pdf
+面向项目筹备/resume-workbench/tmp/verify/*.png
+resume-output/qa-screenshots/
+resume-onepage/_ref/qa-page*.png

@@ -1,0 +1,205 @@
+/* ===== 简历 · 参照 PDF 复刻版式（2 页） ===== */
+/* 页面：A4 无页边距（版心边距由 .print-sheet 内部 padding 49px 控制，与参照 PDF 的 x=49.1 对齐），底部 8mm 留给蓝色页脚条 */
+@page { size: A4; margin: 0; }
+
+:root {
+  --serif: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+html { background: #f5f5f7; }
+
+.print-sheet {
+  --sheet-ink: #000000;
+  --sheet-muted: #444444;
+  --sheet-blue: #4183ff;
+  --sheet-line: #4183ff;
+  position: relative;
+  width: 100%;
+  max-width: 795px;
+  min-height: 1122px;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(20, 26, 24, 0.08), 0 28px 60px -34px rgba(20, 26, 24, 0.62);
+  color: var(--sheet-ink);
+  font-family: var(--sans);
+  font-size: 12px;
+  line-height: 1.5; /* 正文 18px 行距（12px × 1.5） */
+  -webkit-font-smoothing: antialiased;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+/* 工具栏原始样式给 body 加了 76px 顶部留白（屏幕预览用），打印时去掉 */
+@media print {
+  body.export-clone { padding: 0 !important; background: #fff !important; }
+  html { background: #fff !important; }
+  .print-sheet { max-width: none; width: 100%; min-height: 0; box-shadow: none; overflow: visible; break-inside: auto; display: block; }
+  /* 参照 PDF 的分页点：第 1 页止于「万兴用户中心」三条要点，第 2 页从「订阅授权管理系统」开始 */
+  .sheet-project-break { break-before: page; page-break-before: always; margin-top: 0; padding-top: 0; }
+  /* 分页后浏览器会把 .sheet-main 的 flex 伸展重置，这里让正文块按内容自然分页 */
+  .sheet-main { display: block !important; flex: none !important; }
+  .sheet-project, .sheet-skills p { break-inside: avoid; page-break-inside: avoid; }
+  /* 粘性/定位装饰在分页时会产生额外层，这里移除 */
+  .sheet-project { position: static !important; }
+  /* 强制分页点（参照 PDF：第 2 页从「订阅授权管理系统」开始，首行距页顶 64px） */
+  .sheet-project-break { break-before: page !important; page-break-before: always !important; padding-top: 50px; }
+}
+
+/* ---------- 头部：浅灰底 + 白色十字纹理 + 证件照 ---------- */
+.sheet-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8mm;
+  height: 150px;
+  padding: 36px 49px 0;
+  color: var(--sheet-ink);
+  background: #f5f5f7 url("@@BANNER@@") no-repeat center top / 100% 150px;
+}
+/* 打印时 hero 与正文块改为 static，避免分页时产生额外合成层（屏幕预览保持 relative） */
+@media print {
+  .sheet-hero { position: static; }
+  .sheet-hero-copy, .sheet-photo { position: relative; z-index: 1; }
+}
+.sheet-hero-copy { position: relative; z-index: 1; flex: 1; min-width: 0; }
+
+.sheet-kicker {
+  display: flex; align-items: center; gap: 7px;
+  font-family: var(--mono); font-size: 7px; letter-spacing: 0.16em;
+  color: rgba(0, 0, 0, 0.45);
+}
+.sheet-kicker span {
+  padding: 2px 6px; border: 1px solid rgba(0,0,0,0.25);
+  color: #4183ff; letter-spacing: 0.12em;
+}
+
+.sheet-hero h1 {
+  margin: 6px 0 0;
+  font-family: var(--sans); font-size: 20px; font-weight: 700;
+  line-height: 1.3; letter-spacing: 0;
+  color: #000;
+}
+
+.sheet-role {
+  display: flex; align-items: center; gap: 7px; margin-top: 3px;
+  font-size: 12px; color: #000; letter-spacing: 0;
+}
+
+.sheet-contact {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 0 0; margin-top: 6px;
+  font-size: 12px; line-height: 18px; color: #000;
+}
+.sheet-contact span { display: inline-flex; align-items: baseline; gap: 2px; min-width: 0; white-space: nowrap; }
+.sheet-contact span + span::before { content: '|'; margin: 0 8px 0 6px; color: #2d2d2d; }
+.sheet-contact .sheet-contact-row2 { margin-top: 0; }
+.sheet-contact small {
+  flex: 0 0 auto; font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0; color: #000; white-space: nowrap;
+}
+
+.sheet-photo {
+  position: relative; z-index: 1; flex: 0 0 auto;
+  width: 80px; height: 96px; padding: 0;
+  background: #fff; box-shadow: none;
+  transform: none;
+}
+.sheet-photo::after { content: none; }
+.sheet-photo img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.sheet-photo-empty {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; text-align: center; color: #3b685b;
+  border: 1px dashed #a8adb7;
+  background: #fafafa;
+}
+.sheet-photo-empty strong { font-family: var(--serif); font-size: 13px; letter-spacing: 0.15em; font-weight: 600; }
+.sheet-photo-empty span { font-family: var(--mono); font-size: 7px; letter-spacing: 0.12em; color: #7c958c; }
+.sheet-photo-empty em { font-style: normal; font-family: var(--mono); font-size: 7px; color: #a0afa9; }
+
+/* ---------- 正文 ---------- */
+.sheet-main { flex: 1; display: flex; flex-direction: column; padding: 0 49px 0; }
+
+.sheet-section { margin-top: 14px; }
+.sheet-section > h2 {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 5px;
+  padding: 0 0 4px; border-bottom: 1px solid var(--sheet-line);
+  font-family: var(--sans); font-size: 14px; font-weight: 700; line-height: 19px;
+  color: #000; letter-spacing: 0;
+}
+.sheet-section > h2 > span {
+  width: auto; height: auto; display: none;
+}
+.sheet-section > h2 small {
+  margin-left: auto; font-family: var(--mono); font-size: 7px; font-weight: 400;
+  letter-spacing: 0.12em; color: #999; white-space: nowrap;
+}
+
+.sheet-project {
+  position: relative; margin-bottom: 0; padding-left: 0;
+  border-left: 0;
+}
+.sheet-project + .sheet-project { margin-top: 8px; }
+.sheet-project + .sheet-project-break { margin-top: 0; }
+.sheet-project-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sheet-project-head strong { font-size: 12px; line-height: 18px; color: #000; font-weight: 700; }
+.sheet-project-head > span {
+  flex: 0 0 auto; padding: 0; border-radius: 0; background: transparent;
+  color: #000; font-family: var(--sans); font-size: 12px; line-height: 18px;
+}
+.sheet-project-sub {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0;
+  margin-top: 0; color: #000; font-size: 12px; line-height: 18px;
+}
+.sheet-project-sub i { font-style: normal; color: #000; margin: 0 4px; }
+.sheet-project ul { margin: 0; padding-left: 0; list-style: none; }
+.sheet-project li { margin: 0; color: #000; font-size: 12px; line-height: 18px; }
+.sheet-project li + li { margin-top: 0; }
+.sheet-project li::marker { color: #000; font-size: 1em; }
+.sheet-project li strong { color: #000; font-weight: 700; }
+.sheet-project li strong::after { content: '：'; color: #000; font-weight: 400; }
+.sheet-project li > span { color: #000; }
+.sheet-project .sheet-project-desc { margin: 0; font-size: 12px; line-height: 18px; color: #000; }
+/* 技术栈行：紧跟项目描述，与项目名同缩进，标签加粗 */
+.sheet-project .sheet-stack { margin: 0; font-size: 12px; line-height: 18px; color: #000; }
+.sheet-project .sheet-stack strong { color: #000; font-weight: 700; }
+
+/* 资历行：公司/职位/时间在同一行，职位右对齐 */
+.sheet-work .sheet-project-head strong { font-weight: 700; }
+.sheet-work .sheet-project-head > span { font-weight: 400; }
+
+.sheet-skills { display: block; }
+.sheet-skills p {
+  display: block;
+  padding: 0; margin: 0; border-bottom: 0; font-size: 12px; line-height: 18px;
+}
+.sheet-skills p + p { margin-top: 0; }
+.sheet-skills p strong { display: inline; color: #000; font-weight: 700; }
+.sheet-skills p > span { display: inline; color: #000; }
+
+.sheet-edu {
+  padding: 0; border: 0; background: transparent;
+}
+.sheet-honors { margin-top: 0; color: #000; font-size: 12px; line-height: 18px; }
+.sheet-honors p { margin: 0; }
+
+.sheet-foot { display: none; }
+
+/* ---------- 每页底部的蓝色页脚条（参照 PDF：16pt 高，#4183ff，每页都有） ---------- */
+.sheet-foot-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 16px;
+  background: var(--sheet-blue, #4183ff);
+  z-index: 50;
+  pointer-events: none;
+}
+@media screen {
+  /* 屏幕预览时固定在视口底部会干扰编辑，改为贴在纸张底部，并给纸张留出 16px 以免遮挡末行 */
+  .sheet-foot-bar { position: absolute; }
+  .print-sheet { padding-bottom: 16px; }
+}

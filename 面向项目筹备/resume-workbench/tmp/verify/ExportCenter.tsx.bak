@@ -1,0 +1,221 @@
+import { useMemo, useState } from 'react';
+import { AlertTriangle, Check, FileDown, Printer, ShieldAlert } from 'lucide-react';
+import { chooseVariant, variantBullets, variantProjects } from '../lib/analysis';
+import { useStore } from '../lib/store';
+import { cnDate, flattenBullets, industryLabel } from '../lib/utils';
+import { Button, PageHead, SectionHead, Tag, cn } from '../components/ui';
+
+export function ExportCenter() {
+  const { state, markExported, showToast, setActiveVariant, setPage } = useStore();
+  const variant = chooseVariant(state);
+  const [dense, setDense] = useState(false);
+  const [showRisks, setShowRisks] = useState(false);
+
+  const projects = useMemo(() => (variant ? variantProjects(state, variant) : []), [state, variant]);
+  const bullets = useMemo(() => (variant ? variantBullets(state, variant) : []), [state, variant]);
+  const conflicts = bullets.filter((bullet) => bullet.evidence === 'conflict');
+  const reviewStale = Boolean(state.review && new Date(state.review.sourceAt).getTime() < new Date(state.resume.updatedAt).getTime());
+  const variantStale = Boolean(variant && new Date(variant.sourceAt).getTime() < new Date(state.resume.updatedAt).getTime());
+  const skills = state.resume.skills.filter((skill) => !variant || variant.skillIds.includes(skill.id));
+
+  const checklist = [
+    { ok: Boolean(variant), label: '已选择要导出的行业版本' },
+    { ok: !variantStale, label: '组合版本基于最新简历' },
+    { ok: !reviewStale && Boolean(state.review), label: '简历已完成最新体检' },
+    { ok: conflicts.length === 0, label: '版本中没有口径冲突的实现点' },
+    { ok: bullets.length >= 6, label: '实现点数量足够支撑一页简历' },
+    { ok: Boolean(state.resume.profile.phone && state.resume.profile.email), label: '联系方式已填写' },
+  ];
+  const ready = checklist.every((item) => item.ok);
+  const dateStamp = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(new Date())
+    .replaceAll('/', '.');
+
+  const doExport = () => {
+    if (!variant) {
+      showToast('请先生成行业组合版本', 'error');
+      return;
+    }
+    markExported();
+    window.setTimeout(() => window.print(), 120);
+  };
+
+  return (
+    <div className="page export-page">
+      <PageHead
+        eyebrow="07 / EXPORT · 导出归档"
+        title="确认口径，再生成投递 PDF"
+        description="浏览器打印为 PDF 能保留清晰的中文排版与可选文本。导出后建议人工通读一遍联系方式与数字口径。"
+        actions={
+          <Button icon={<Printer size={15} />} onClick={doExport} disabled={!variant}>
+            打印 / 导出 PDF
+          </Button>
+        }
+      />
+
+      <div className="export-grid">
+        <aside className="export-side">
+          <section className="panel">
+            <SectionHead index="A" title="选择版本" />
+            <div className="variant-list compact">
+              {state.variants.map((item) => (
+                <button key={item.id} className={cn('variant-row', variant?.id === item.id && 'active')} onClick={() => setActiveVariant(item.id)}>
+                  <span className="variant-score mono">{item.score}</span>
+                  <div>
+                    <strong>{item.name}</strong>
+                    <span>{industryLabel(item.industry)} · {cnDate(item.createdAt)}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+            {!state.variants.length && (
+              <Button variant="secondary" size="sm" onClick={() => setPage('composer')}>去生成组合</Button>
+            )}
+          </section>
+
+          <section className="panel">
+            <SectionHead index="B" title="导出前检查" />
+            <div className="checklist">
+              {checklist.map((item) => (
+                <div key={item.label} className={cn('check-item', item.ok ? 'ok' : 'warn')}>
+                  {item.ok ? <Check size={14} /> : <AlertTriangle size={14} />}
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+            {!ready && (
+              <p className="hint-line">仍有未通过项。你仍然可以导出，但强烈建议先回到对应关卡修正。</p>
+            )}
+          </section>
+
+          <section className="panel">
+            <SectionHead index="C" title="排版设置" />
+            <label className="check-row">
+              <input type="checkbox" checked={dense} onChange={(event) => setDense(event.target.checked)} />
+              <span>紧凑排版（内容超过一页时使用）</span>
+            </label>
+            <label className="check-row">
+              <input type="checkbox" checked={showRisks} onChange={(event) => setShowRisks(event.target.checked)} />
+              <span>在预览中显示证据标记（不会打印）</span>
+            </label>
+            <div className="file-name">
+              <span>文件名建议</span>
+              <code className="mono">{state.resume.profile.name}-{state.resume.profile.role}-{variant ? industryLabel(variant.industry) : '通用'}-{dateStamp}.pdf</code>
+            </div>
+          </section>
+
+          <section className="panel">
+            <SectionHead index="D" title="导出步骤" />
+            <ol className="steps">
+              <li>点击「打印 / 导出 PDF」，浏览器打印面板会打开。</li>
+              <li>目标打印机选择「另存为 PDF / Save as PDF」。</li>
+              <li>纸张 A4，边距「无」或「默认」，勾选「背景图形」。</li>
+              <li>确认预览为 1-2 页后保存，并检查中文是否完整。</li>
+            </ol>
+            {conflicts.length > 0 && (
+              <div className="risk-box compact">
+                <ShieldAlert size={15} />
+                <div>
+                  <strong>当前版本仍有 {conflicts.length} 条口径冲突</strong>
+                  <p>{conflicts.map((bullet) => bullet.title).join('、')}</p>
+                </div>
+              </div>
+            )}
+          </section>
+
+          <div className="export-foot">
+            <span className="mono">LAST EXPORT · {cnDate(state.exportedAt)}</span>
+            <span>{state.resume.profile.name} · {state.resume.profile.location}</span>
+          </div>
+        </aside>
+
+        <div className="export-preview">
+          <div className="preview-bar">
+            <span><FileDown size={14} /> A4 预览 · 打印时仅保留下方简历</span>
+            <span className="mono">{dense ? 'COMPACT' : 'STANDARD'}</span>
+          </div>
+
+          <article id="print-sheet" className={cn('print-sheet', dense && 'dense')}>
+            <header className="sheet-head">
+              <div>
+                <h1>{state.resume.profile.name}</h1>
+                <p className="sheet-role">{state.resume.profile.role}</p>
+              </div>
+              <div className="sheet-contact">
+                <span>{state.resume.profile.phone}</span>
+                <span>{state.resume.profile.email}</span>
+                <span>{state.resume.profile.location} · {state.resume.profile.experience}</span>
+              </div>
+            </header>
+
+            <p className="sheet-summary">{variant?.summary ?? state.resume.profile.summary}</p>
+
+            <div className="sheet-tags">
+              {state.resume.profile.tags.map((tag) => <span key={tag}>{tag}</span>)}
+            </div>
+
+            <section className="sheet-section">
+              <h2>项目经历</h2>
+              {projects.map((project) => (
+                <div key={project.id} className="sheet-project">
+                  <div className="sheet-project-head">
+                    <strong>{project.name}</strong>
+                    <span>{project.period}</span>
+                  </div>
+                  <div className="sheet-project-sub">{project.org} · {project.role}</div>
+                  <ul>
+                    {project.bullets
+                      .filter((bullet) => variant?.bulletIds.includes(bullet.id))
+                      .map((bullet) => (
+                        <li key={bullet.id}>
+                          <strong>{bullet.title}：</strong>
+                          {bullet.text}
+                          {showRisks && (
+                            <em className={cn('risk-mark', `ev-${bullet.evidence}`)}>
+                              [{bullet.evidence === 'conflict' ? '口径冲突' : bullet.evidence === 'partial' ? '待补强' : bullet.evidence === 'unverified' ? '未验证' : '已核实'}]
+                            </em>
+                          )}
+                        </li>
+                      ))}
+                  </ul>
+                </div>
+              ))}
+              {!projects.length && <p className="muted">当前版本没有选择项目。</p>}
+            </section>
+
+            <section className="sheet-section">
+              <h2>专业技能</h2>
+              <div className="sheet-skills">
+                {skills.map((skill) => (
+                  <p key={skill.id}><strong>{skill.title}：</strong>{skill.text}</p>
+                ))}
+              </div>
+            </section>
+
+            <section className="sheet-section">
+              <h2>教育背景</h2>
+              <div className="sheet-project-head">
+                <strong>{state.resume.education.school}</strong>
+                <span>{state.resume.education.period}</span>
+              </div>
+              <div className="sheet-project-sub">{state.resume.education.major} · {state.resume.education.degree}</div>
+              {state.resume.education.honors.length > 0 && (
+                <p className="sheet-honors">{state.resume.education.honors.join(' · ')}</p>
+              )}
+            </section>
+
+            <footer className="sheet-foot">
+              <span>{state.resume.profile.name} · {state.resume.profile.role}</span>
+              <span>{variant ? `${industryLabel(variant.industry)} 定制版` : '通用版'} · {dateStamp}</span>
+            </footer>
+          </article>
+
+          <div className="preview-meta">
+            <span>已选 {bullets.length} 条实现点 · {projects.length} 个项目 · {skills.length} 组技能</span>
+            <span>{conflicts.length ? <Tag tone="red">{conflicts.length} 条风险</Tag> : <Tag tone="green">口径通过</Tag>}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
